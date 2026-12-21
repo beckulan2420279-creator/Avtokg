@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autopotok — Автомобили из США, Кореи, Китая, Дубая в Кыргызстан</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background: #0a0e1a; color: #e8edf5; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        a { color: #4da3ff; text-decoration: none; }
+        a:hover { color: #7abfff; }
+
+        /* Header */
+        header { background: rgba(10,14,26,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #1e2a3a; position: sticky; top: 0; z-index: 100; }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; gap: 15px; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #fff; white-space: nowrap; }
+        .logo span { color: #4da3ff; }
+        .nav { display: flex; gap: 25px; }
+        .nav a { color: #b0c0d0; font-size: 0.95rem; transition: color 0.3s; white-space: nowrap; }
+        .nav a:hover { color: #fff; }
+        .header-phone { color: #e8edf5; font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+        .header-phone:hover { color: #4da3ff; }
+        .btn { display: inline-block; background: #4da3ff; color: #0a0e1a; padding: 10px 24px; border-radius: 8px; font-weight: 600; transition: all 0.3s; border: none; cursor: pointer; white-space: nowrap; }
+        .btn:hover { background: #7abfff; color: #0a0e1a; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid #4da3ff; color: #4da3ff; }
+        .btn-outline:hover { background: #4da3ff; color: #0a0e1a; }
+        .btn-whatsapp { background: #25D366; color: #fff; }
+        .btn-whatsapp:hover { background: #1ebe5b; color: #fff; }
+
+        /* Hero */
+        .hero { padding: 100px 0 80px; background: linear-gradient(135deg, #0a0e1a 0%, #111827 50%, #0f172a 100%); position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(77,163,255,0.08), transparent); top: -100px; right: -100px; border-radius: 50%; }
+        .hero h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
+        .hero h1 span { background: linear-gradient(90deg, #4da3ff, #7abfff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.15rem; color: #8a9bb0; max-width: 600px; margin-bottom: 30px; }
+        .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+        .hero-stats { display: flex; gap: 50px; margin-top: 50px; }
+        .stat { text-align: center; }
+        .stat-num { font-size: 2.2rem; font-weight: 800; color: #4da3ff; }
+        .stat-label { font-size: 0.9rem; color: #8a9bb0; }
+
+        /* Marquee */
+        .marquee { padding: 20px 0; background: #0f172a; border-top: 1px solid #1e2a3a; border-bottom: 1px solid #1e2a3a; overflow: hidden; white-space: nowrap; }
+        .marquee-content { display: inline-block; animation: marquee 25s linear infinite; }
+        .marquee-content span { margin: 0 30px; color: #8a9bb0; font-size: 0.95rem; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* Section */
+        section { padding: 80px 0; }
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 15px; }
+        .section-sub { color: #8a9bb0; margin-bottom: 50px; max-width: 600px; }
+
+        /* Features */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .feature-card { background: #111827; border: 1px solid #1e2a3a; border-radius: 12px; padding: 30px; transition: all 0.3s; }
+.feature-card:hover { border-color: #4da3ff; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(77,163,255,0.1); }
+        .feature-icon { font-size: 2rem; margin-bottom: 15px; }
+        .feature-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .feature-card p { color: #8a9bb0; font-size: 0.95rem; }
+
+        /* Steps */
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .step-card { background: #111827; border: 1px solid #1e2a3a; border-radius: 12px; padding: 30px; position: relative; }
+        .step-num { font-size: 2.5rem; font-weight: 800; color: #4da3ff; opacity: 0.3; position: absolute; top: 15px; right: 25px; }
+        .step-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .step-card p { color: #8a9bb0; font-size: 0.95rem; }
+
+        /* About */
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-text p { color: #8a9bb0; margin-bottom: 20px; }
+        .about-stats { display: flex; gap: 40px; margin-top: 30px; }
+        .about-stat .num { font-size: 2rem; font-weight: 800; color: #4da3ff; }
+        .about-stat .label { font-size: 0.9rem; color: #8a9bb0; }
+
+        /* Reviews */
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .review-card { background: #111827; border: 1px solid #1e2a3a; border-radius: 12px; padding: 30px; }
+        .review-text { font-style: italic; color: #c0d0e0; margin-bottom: 15px; }
+        .review-author { font-weight: 600; color: #4da3ff; }
+
+        /* CTA */
+        .cta { background: linear-gradient(135deg, #111827, #0f172a); border: 1px solid #1e2a3a; border-radius: 16px; padding: 60px; text-align: center; margin: 40px 0; }
+        .cta h2 { font-size: 2rem; margin-bottom: 15px; }
+        .cta p { color: #8a9bb0; margin-bottom: 30px; }
+        .cta-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 25px; }
+        .cta-phone { font-size: 1.5rem; font-weight: 700; color: #4da3ff; display: inline-block; margin-top: 10px; }
+        .cta-phone:hover { color: #7abfff; }
+
+        /* Footer */
+        footer { background: #080c14; border-top: 1px solid #1e2a3a; padding: 40px 0; text-align: center; color: #8a9bb0; font-size: 0.9rem; }
+        footer .footer-phone { color: #4da3ff; font-weight: 600; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nav { display: none; }
+            .header-inner { flex-wrap: wrap; justify-content: center; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero-stats { flex-direction: column; gap: 20px; align-items: flex-start; }
+            .about-content { grid-template-columns: 1fr; }
+            .cta { padding: 40px 20px; }
+            .cta h2 { font-size: 1.5rem; }
+            .hero-buttons { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="logo">Auto<span>potok</span></div>
+        <nav class="nav">
+            <a href="#features">Почему мы</a>
+            <a href="#steps">Процесс</a>
+            <a href="#about">О компании</a>
+            <a href="#reviews">Отзывы</a>
+        </nav>
+        <a href="tel:+996707304070" class="header-phone">+996 707 304 070</a>
+        <a href="#cta" class="btn">Начать покупку</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Автомобили мира —<br><span>одним потоком</span></h1>
+        <p>США, Корея, Китай, Дубай. Покупка на аукционах, доставка и растаможка — одним непрерывным потоком до ключей в вашем городе.</p>
+        <div class="hero-buttons">
+<a href="#cta" class="btn">Оставить заявку</a>
+            <a href="https://wa.me/996707304070" target="_blank" class="btn btn-whatsapp">Написать в WhatsApp</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><div class="stat-num">100+</div><div class="stat-label">привезённых авто</div></div>
+            <div class="stat"><div class="stat-num">2 года</div><div class="stat-label">на рынке</div></div>
+            <div class="stat"><div class="stat-num">100%</div><div class="stat-label">прозрачность цен</div></div>
+        </div>
+    </div>
+</section>
+
+<div class="marquee">
+    <div class="marquee-content">
+        <span>США → Бишкек</span><span>Корея → Ош</span><span>Китай → Кыргызстан</span><span>Copart</span><span>IAAI</span><span>Encar</span><span>Растаможка под ключ</span><span>Дубай</span><span>Электромобили</span><span>Прозрачные цены</span><span>Доставка под ключ</span>
+        <span>США → Бишкек</span><span>Корея → Ош</span><span>Китай → Кыргызстан</span><span>Copart</span><span>IAAI</span><span>Encar</span><span>Растаможка под ключ</span><span>Дубай</span><span>Электромобили</span><span>Прозрачные цены</span><span>Доставка под ключ</span>
+    </div>
+</div>
+
+<section id="features">
+    <div class="container">
+        <h2 class="section-title">Почему Autopotok</h2>
+        <p class="section-sub">Честные условия и полный цикл от выбора до ключей.</p>
+        <div class="features-grid">
+            <div class="feature-card"><div class="feature-icon">🛡️</div><h3>Гарантия качества</h3><p>Проверка истории и юридическая чистота каждого авто.</p></div>
+            <div class="feature-card"><div class="feature-icon">🚚</div><h3>Доставка под ключ</h3><p>Контроль от покупки до получения в вашем городе.</p></div>
+            <div class="feature-card"><div class="feature-icon">💰</div><h3>Прозрачные цены</h3><p>Полная стоимость «под ключ» до покупки.</p></div>
+            <div class="feature-card"><div class="feature-icon">🌍</div><h3>США, Корея, Китай, Дубай, Грузия, Европа</h3><p>Аукционы USA (Copart, IAAI), каталог Кореи (Encar), Китай, Дубай, Грузия и спец. техника из Европы.</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="steps">
+    <div class="container">
+        <h2 class="section-title">Один поток — шесть шагов</h2>
+        <p class="section-sub">От выбора авто до ключей в вашем городе. Вы видите движение на каждом этапе.</p>
+        <div class="steps-grid">
+            <div class="step-card"><div class="step-num">01</div><h3>Поиск и выбор</h3><p>Каталоги USA, Корея, Грузия и Европа под заказ, консультация и расчёт «под ключ».</p></div>
+            <div class="step-card"><div class="step-num">02</div><h3>Депозит 20%</h3><p>Договор и депозит от предполагаемой макс. ставки.</p></div>
+            <div class="step-card"><div class="step-num">03</div><h3>Аукцион</h3><p>Участие в торгах от вашего имени.</p></div>
+            <div class="step-card"><div class="step-num">04</div><h3>Доплата</h3><p>После выигрыша — расчёт и доплата оставшейся суммы.</p></div>
+            <div class="step-card"><div class="step-num">05</div><h3>Доставка</h3><p>От аукциона до порта, море, оформление, до вашего города.</p></div>
+            <div class="step-card"><div class="step-num">06</div><h3>Получение</h3><p>Авто и документы у вас, консультация по регистрации.</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="section-title">О компании Autopotok</h2>
+                <p>Ввозим авто из США (Copart, IAAI), из Кореи (Encar) и из Китая. Сопровождаем на каждом этапе: от поиска и аукционов до доставки в ваш город. Все формальности и прозрачность — на нашей стороне.</p>
+<div class="about-stats">
+                    <div class="about-stat"><div class="num">300+</div><div class="label">привезённых авто</div></div>
+                    <div class="about-stat"><div class="num">3 года</div><div class="label">опыт</div></div>
+                    <div class="about-stat"><div class="num">100%</div><div class="label">прозрачность цен</div></div>
+                </div>
+            </div>
+            <div class="about-text">
+                <p>Мы берём на себя все заботы: поиск автомобиля на аукционах, участие в торгах, логистику, растаможку и доставку до вашего города. Вы получаете готовый автомобиль с документами и консультацией по регистрации.</p>
+                <p>Наша команда работает с США, Кореей, Китаем, Дубаем, Грузией и Европой. Мы знаем особенности каждого рынка и помогаем выбрать оптимальный вариант под ваш бюджет.</p>
+                <p>Свяжитесь с нами по телефону <a href="tel:+996707304070"><strong>+996 707 304 070</strong></a> — ответим на все вопросы.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="reviews">
+    <div class="container">
+        <h2 class="section-title">Отзывы клиентов</h2>
+        <p class="section-sub">Что говорят те, кто уже получил свои автомобили.</p>
+        <div class="reviews-grid">
+            <div class="review-card"><p class="review-text">«Купил Toyota Highlander. Всё быстро и без проблем, авто в отличном состоянии.»</p><div class="review-author">— Сайдулла</div></div>
+            <div class="review-card"><p class="review-text">«Subaru Outback. Держали в курсе на всех этапах доставки.»</p><div class="review-author">— Тологон</div></div>
+            <div class="review-card"><p class="review-text">«Второй раз через Autopotok. Надёжно, сотрудники в Грузии помогли с ремонтом RAV4.»</p><div class="review-author">— Канатбек</div></div>
+        </div>
+    </div>
+</section>
+
+<section id="cta">
+    <div class="container">
+        <div class="cta">
+            <h2>Запустите свой авто-поток</h2>
+            <p>Откройте каталог или оставьте заявку — подберём вариант под ваш бюджет и сроки.</p>
+            <div class="cta-buttons">
+                <a href="tel:+996707304070" class="btn">📞 Позвонить</a>
+                <a href="https://wa.me/996707304070" target="_blank" class="btn btn-whatsapp">Написать в WhatsApp</a>
+            </div>
+            <a href="tel:+996707304070" class="cta-phone">+996 707 304 070</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>© 2025 Autopotok. Автомобили из США, Кореи, Китая, Дубая, Грузии и Европы в Кыргызстан.</p>
+        <p style="margin-top: 10px;">Телефон: <a href="tel:+996707304070" class="footer-phone">+996 707 304 070</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
